@@ -15,7 +15,9 @@ grades D or F, or is asking far more than usual.
 - **Zero dependencies.** Node 22+.
 - **Plugs into the official x402 client** as a hook, or wraps any `fetch`.
 - **Every answer is signed.** Verify it against the published keys yourself.
-- **Fails open by default.** If the record cannot be reached, your agent pays as it would have.
+- **Fails open by default.** If the record cannot be reached, your agent pays as it would have,
+  still inside any budget you set.
+- **Runs without Teppi too.** `record: false` keeps the spending limits and asks Teppi nothing.
 
 ```sh
 npm install teppi-client
@@ -68,6 +70,23 @@ pays it.
 
 The price check compares atomic amounts in the same token. `beforeYouPay` refuses only when every
 option in the 402 is over, since the client picks among them afterwards.
+
+## Without Teppi's service
+
+`record: false` asks Teppi nothing and holds the budget and the ledger on their own, for the hook
+and for the fetch wrapper alike:
+
+```ts
+client.onBeforePaymentCreation(
+  teppiHook({ record: false, budget: { asset: USDC, perCall: '20000', perDay: '1000000' } }),
+);
+```
+
+With the record on, the same budget holds while Teppi cannot be reached. These make no request to
+Teppi either: `judge` and `accept` (an answer held to conditions fixed before paying, though a price
+or chain condition reads its public source), `verifySellerSignature` (reads the seller's own key),
+`deliveryCore2`, `readCheckout` and `spendReport`. `check`, `payOnDelivery`, `payeeWatch`,
+`teppiConfirm` and `checkTool` read Teppi's record and do nothing useful without it.
 
 ## Verify what you were told
 

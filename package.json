@@ -1,6 +1,6 @@
 {
   "name": "teppi-client",
-  "version": "0.10.0",
+  "version": "0.26.0",
   "description": "Check an x402 seller before your agent pays it: one GET to the Teppi record of what paying it delivered, a fetch wrapper that refuses a failing listing or an overcharge before signing, and pay only on delivery.",
   "keywords": [
     "x402",
@@ -41,7 +41,10 @@
     "exports": {
       ".": "./npm/index.js"
     },
-    "types": "./npm/index.d.ts"
+    "types": "./npm/index.d.ts",
+    "bin": {
+      "teppi-client": "./npm/mcp.js"
+    }
   },
   "homepage": "https://api.teppi.xyz/docs/integrations"
 }
